@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ieee.jisce.ac.in/sitemap.xml

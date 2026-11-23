@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE Student Branch | JIS College of Engineering (STB 98451)</title>
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="IEEE Student Branch | JIS College of Engineering" />
+  <meta name="description" content="Official website of IEEE Student Branch (STB 98451), JIS College of Engineering, Kalyani, West Bengal. IEEE Region 10 Kolkata Section." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ieee: {
+              DEFAULT: '#00629B',
+              dark: '#002855',
+              cyan: '#149dcc',
+              cyanHover: '#0d6786',
+              yellow: '#FFF59D'
+            },
+            navy: {
+              dark: '#0a0e17',
+              card: '#0d1b2e',
+              border: '#1e293b'
+            }
+          },
+          fontFamily: {
+            sans: ['Rubik', 'Inter', 'sans-serif'],
+            heading: ['Rubik', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Rubik + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-[#0a0e17] text-slate-100 font-sans antialiased selection:bg-[#149dcc] selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-[#000000] border-b border-neutral-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Left: Official IEEE JISCE Student Branch Logo + "ADVANCING TECHNOLOGY FOR HUMANITY" -->
+        <a href="#hero" class="flex items-center gap-3.5 group text-decoration-none">
+          <img src="./images/ieee-jisce-logo.png" alt="IEEE Student Branch JIS College of Engineering Logo" class="h-12 md:h-14 w-auto object-contain transition group-hover:scale-105 drop-shadow" />
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-sm sm:text-base md:text-lg text-white tracking-wider leading-tight">
+              ADVANCING TECHNOLOGY FOR HUMANITY
+            </span>
+            <span class="text-[10px] sm:text-[11px] text-[#149dcc] font-bold tracking-widest uppercase">
+              IEEE STUDENT BRANCH • JIS COLLEGE OF ENGINEERING (STB 98451)
+            </span>
+          </div>
+        </a>
+
+        <!-- Right: Cyan Pill Buttons (Matching Uploaded UI) -->
+        <nav class="hidden lg:flex items-center gap-2">
+          <a href="https://www.ieee.org" target="_blank" rel="noopener noreferrer" class="nav-pill-btn">IEEE.org</a>
+          <a href="#hero" class="nav-pill-btn">HOME</a>
+          <a href="#gallery" class="nav-pill-btn">GALLERY</a>
+          <a href="#events" class="nav-pill-btn">SEMINARS</a>
+          <a href="#announcements" class="nav-pill-btn">NOTICES</a>
+          <a href="#team" class="nav-pill-btn">COMMITTEE</a>
+          <a href="./admin.html" class="nav-pill-btn btn-admin">ADMIN PORTAL</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-nav-toggle" class="lg:hidden p-2 text-white hover:text-[#149dcc] focus:outline-none">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#070b12] border-b border-neutral-800 px-6 py-4 space-y-3 text-sm">
+      <div class="grid grid-cols-2 gap-2 pb-2">
+        <a href="https://www.ieee.org" target="_blank" class="nav-pill-btn text-center text-xs">IEEE.org</a>
+        <a href="#hero" class="nav-pill-btn text-center text-xs">HOME</a>
+        <a href="#gallery" class="nav-pill-btn text-center text-xs">GALLERY</a>
+        <a href="#events" class="nav-pill-btn text-center text-xs">SEMINARS</a>
+        <a href="#announcements" class="nav-pill-btn text-center text-xs">NOTICES</a>
+        <a href="#team" class="nav-pill-btn text-center text-xs">COMMITTEE</a>
+      </div>
+      <a href="./admin.html" class="nav-pill-btn btn-admin w-full text-center text-xs block !py-2.5">🔒 Admin Dashboard</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER (With Authentic JISCE Campus Image) ==================== -->
+  <section id="hero" class="relative min-h-[85vh] flex items-center justify-center text-center overflow-hidden" style="background: url('./images/jisce-campus.jpg') center/cover no-repeat;">
+    
+    <!-- Dark Translucent Overlay -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-[0.5px]"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 py-20 flex flex-col items-center">
+      
+      <!-- Sub-badge -->
+      <div class="inline-flex items-center gap-2 bg-black/75 border border-[#149dcc]/50 px-4 py-1.5 rounded-full text-xs font-bold text-[#149dcc] mb-8 uppercase tracking-widest shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>IEEE Region 10 (Asia-Pacific) • Kolkata Section • Branch STB 98451</span>
+      </div>
+
+      <!-- Main Headline: Golden-Yellow, Bold Rubik, Center Aligned -->
+      <h1 class="hero-title-yellow text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-center mb-6">
+        WELCOME TO IEEE STUDENT BRANCH<br>
+        JIS COLLEGE OF ENGINEERING<br>
+        KALYANI, WEST BENGAL.
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl text-slate-200 max-w-3xl mx-auto font-medium leading-relaxed mb-10 drop-shadow-md js-tagline">
+        Connecting Students Through Technology, Innovation, Leadership and Professional Development.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+        <a href="#events" class="nav-pill-btn !py-3 !px-7 text-xs sm:text-sm">
+          <span>Explore Seminars & Workshops</span>
+          <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#gallery" class="nav-pill-btn !py-3 !px-7 text-xs sm:text-sm" style="background-color: #212c3d;">
+          <span>View Photo Gallery</span>
+        </a>
+        <a href="https://www.ieee.org/membership/join/index.html" target="_blank" rel="noopener noreferrer" class="nav-pill-btn !py-3 !px-7 text-xs sm:text-sm btn-admin">
+          <span>Join IEEE Global</span>
+        </a>
+      </div>
+
+      <!-- Live KPI Counters -->
+      <div id="hero-stats-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl mx-auto">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="py-20 border-b border-slate-800 bg-[#0d131f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="badge-blue mb-3 inline-block">Institutional Excellence</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white mb-4">About Our Student Branch</h2>
+        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+          The IEEE Student Branch at JIS College of Engineering (Branch Code: STB 98451) is committed to bridging academia and global engineering by nurturing research, hands-on competency, and professional leadership.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        
+        <div class="glass-card p-8">
+          <div class="w-12 h-12 rounded-lg bg-[#149dcc]/15 border border-[#149dcc]/30 flex items-center justify-center text-[#149dcc] mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-heading text-white mb-3">Our Mission</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+            To provide student engineers with premier learning opportunities, hands-on bootcamps, and industrial mentorship that spark inventive thinking.
+          </p>
+        </div>
+
+        <div class="glass-card p-8">
+          <div class="w-12 h-12 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-heading text-white mb-3">Our Vision</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+            To be recognized as a premier center of technical innovation in IEEE Region 10, empowering students to drive solutions for global sustainable development.
+          </p>
+        </div>
+
+        <div class="glass-card p-8">
+          <div class="w-12 h-12 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-heading text-white mb-3">Institutional Pillars</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+            Collaborative research, ethical engineering conduct, interdisciplinary hackathons, and continuous technical skill enhancement across emerging domains.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Counselor Message Card -->
+      <div class="glass-card p-8 border-[#149dcc]/30 flex flex-col md:flex-row items-center gap-8">
+        <div class="w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-[#149dcc] shrink-0 p-1">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Prof. (Dr.) Debashis Sanki" class="w-full h-full object-cover rounded-full" />
+        </div>
+        <div>
+          <span class="badge-blue mb-2 inline-block">Branch Counselor's Message</span>
+          <h3 class="text-2xl font-bold font-heading text-white mb-1">Prof. (Dr.) Debashis Sanki</h3>
+          <div class="text-xs text-[#149dcc] font-bold mb-3 uppercase tracking-wide">Assistant Professor, Dept. of EE • IEEE Branch Counselor (STB 98451)</div>
+          <p class="text-slate-300 text-sm leading-relaxed italic mb-4">
+            "Welcome to the IEEE Student Branch of JIS College of Engineering. Our mission is to inspire technical curiosity, cultivate research capability, and develop future engineering leaders who can solve pressing societal challenges."
+          </p>
+          <div class="text-xs text-slate-400 font-semibold">JIS College of Engineering, Kalyani, West Bengal</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SOCIETY CHAPTERS ==================== -->
+  <section id="chapters" class="py-20 border-b border-slate-800 bg-[#0a0e17]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="badge-blue mb-3 inline-block">Specialized Domains</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white mb-4">Student Chapters & Affinity Groups</h2>
+        <p class="text-slate-300 text-sm md:text-base">
+          Our branch operates dedicated technical chapters allowing students to dive deep into specialized engineering domains.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Computer Society -->
+        <div class="glass-card p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-lg bg-[#149dcc]/20 text-[#149dcc] flex items-center justify-center font-bold text-xl mb-4">CS</div>
+            <h3 class="text-xl font-bold font-heading text-white mb-2">IEEE Computer Society</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-4">
+              Focuses on artificial intelligence, machine learning, cloud architecture, cybersecurity, and algorithmic sprints.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+              <li>✔ Coding competitions & algorithm sprints</li>
+              <li>✔ AI/ML hands-on bootcamps</li>
+              <li>✔ Open source contribution workshops</li>
+            </ul>
+          </div>
+          <a href="#events" class="text-xs text-[#149dcc] font-bold hover:underline">View CS Activities →</a>
+        </div>
+
+        <!-- Power & Energy Society -->
+        <div class="glass-card p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl mb-4">PES</div>
+            <h3 class="text-xl font-bold font-heading text-white mb-2">IEEE Power & Energy Society</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-4">
+              Dedicated to green technologies, electric vehicles, renewable microgrids, and sustainable electrical innovations.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+              <li>✔ Smart grid & solar seminars</li>
+              <li>✔ Industrial technical visits</li>
+              <li>✔ MATLAB & Simulink modeling clinics</li>
+            </ul>
+          </div>
+          <a href="#events" class="text-xs text-amber-400 font-bold hover:underline">View PES Activities →</a>
+        </div>
+
+        <!-- Women in Engineering -->
+        <div class="glass-card p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-xl mb-4">WIE</div>
+            <h3 class="text-xl font-bold font-heading text-white mb-2">IEEE Women in Engineering</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-4">
+              Affinity group inspiring, engaging, and empowering female engineering students, fostering technical mentorship.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+              <li>✔ Women in Tech leadership talks</li>
+              <li>✔ STEM outreach programs for schools</li>
+              <li>✔ Professional mentoring & scholarships</li>
+            </ul>
+          </div>
+          <a href="#events" class="text-xs text-rose-400 font-bold hover:underline">View WIE Activities →</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED SPOTLIGHT ==================== -->
+  <section class="py-16 border-b border-slate-800 bg-[#149dcc]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="featured-event-container">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EVENTS & SEMINARS ==================== -->
+  <section id="events" class="py-20 border-b border-slate-800 bg-[#0d131f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="badge-blue mb-2 inline-block">Seminars & Workshops</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white">Events Directory</h2>
+          <p class="text-slate-300 text-sm mt-1">Participate in workshops, expert technical seminars, and national hackathons.</p>
+        </div>
+
+        <!-- Upcoming / Past Tabs -->
+        <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-full border border-slate-800">
+          <button data-tab="upcoming" class="js-events-tab text-xs font-bold px-5 py-2 rounded-full bg-[#149dcc] text-white transition">Upcoming</button>
+          <button data-tab="past" class="js-events-tab text-xs font-bold px-5 py-2 rounded-full text-slate-400 hover:text-white transition">Past Archive</button>
+          <button data-tab="all" class="js-events-tab text-xs font-bold px-5 py-2 rounded-full text-slate-400 hover:text-white transition">All</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 mb-10 text-xs">
+        <button data-cat="all" class="js-events-cat border border-[#149dcc] text-[#149dcc] px-4 py-1.5 rounded-full font-bold transition">All Domains</button>
+        <button data-cat="hackathons" class="js-events-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Hackathons</button>
+        <button data-cat="workshops" class="js-events-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Workshops</button>
+        <button data-cat="seminars" class="js-events-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Seminars</button>
+        <button data-cat="competitions" class="js-events-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Competitions</button>
+      </div>
+
+      <!-- Events Grid -->
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ANNOUNCEMENTS / NOTICES ==================== -->
+  <section id="announcements" class="py-20 border-b border-slate-800 bg-[#0a0e17]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="badge-blue mb-2 inline-block">Official Circulars</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white">Notice Board</h2>
+          <p class="text-slate-300 text-sm mt-1">Verified announcements, deadlines, and branch updates.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-72">
+          <input type="text" id="notice-search-input" placeholder="Search notices..." class="w-full bg-slate-900 border border-slate-800 rounded-full px-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#149dcc]" />
+        </div>
+      </div>
+
+      <!-- Notice Category Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-8 text-xs">
+        <button data-cat="all" class="js-notice-cat border border-[#149dcc] text-[#149dcc] px-4 py-1.5 rounded-full font-bold transition">All Notices</button>
+        <button data-cat="membership" class="js-notice-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Membership</button>
+        <button data-cat="competition" class="js-notice-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Competitions</button>
+        <button data-cat="workshop" class="js-notice-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Workshops</button>
+        <button data-cat="academics" class="js-notice-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Academics</button>
+      </div>
+
+      <!-- Announcements List -->
+      <div id="announcements-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== EXECUTIVE COMMITTEE ==================== -->
+  <section id="team" class="py-20 border-b border-slate-800 bg-[#0d131f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="badge-blue mb-2 inline-block">Student Leadership</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white">Executive Committee</h2>
+          <p class="text-slate-300 text-sm mt-1">Dedicated faculty counselors and elected student office bearers.</p>
+        </div>
+
+        <!-- Academic Year Tenure Switcher -->
+        <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-full border border-slate-800">
+          <button data-tenure="2025-2026" class="js-team-tenure text-xs font-bold px-4 py-2 rounded-full bg-[#149dcc] text-white transition">AY 2025-2026 (Active)</button>
+          <button data-tenure="2024-2025" class="js-team-tenure text-xs font-bold px-4 py-2 rounded-full text-slate-400 hover:text-white transition">AY 2024-2025 (Alumni)</button>
+        </div>
+      </div>
+
+      <!-- Role Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-10 text-xs">
+        <button data-role="all" class="js-team-role border border-[#149dcc] text-[#149dcc] px-4 py-1.5 rounded-full font-bold transition">All Members</button>
+        <button data-role="faculty" class="js-team-role border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Faculty Leadership</button>
+        <button data-role="core" class="js-team-role border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Core Officers</button>
+        <button data-role="lead" class="js-team-role border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Technical Leads</button>
+      </div>
+
+      <!-- Team Members Grid -->
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PHOTO GALLERY ==================== -->
+  <section id="gallery" class="py-20 border-b border-slate-800 bg-[#0a0e17]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="badge-blue mb-2 inline-block">Visual Archives</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white">Event Photo Gallery</h2>
+          <p class="text-slate-300 text-sm mt-1">Moments of collaboration, hackathons, and seminars.</p>
+        </div>
+
+        <!-- Gallery Filters -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button data-cat="all" class="js-gallery-cat border border-[#149dcc] text-[#149dcc] px-4 py-1.5 rounded-full font-bold transition">All Photos</button>
+          <button data-cat="hackathons" class="js-gallery-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Hackathons</button>
+          <button data-cat="workshops" class="js-gallery-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Workshops</button>
+          <button data-cat="seminars" class="js-gallery-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Seminars</button>
+          <button data-cat="celebrations" class="js-gallery-cat border border-slate-800 text-slate-400 hover:border-slate-700 px-4 py-1.5 rounded-full font-bold transition">Celebrations</button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MEMBERSHIP & CONTACT ==================== -->
+  <section id="contact" class="py-20 border-b border-slate-800 bg-[#0d131f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="badge-blue mb-3 inline-block">Connect With Us</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-white mb-4">Contact Branch Office</h2>
+        <p class="text-slate-300 text-sm md:text-base">
+          Have queries regarding events, collaborations, or IEEE membership? Reach out to our executive desk.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Contact Form -->
+        <div class="lg:col-span-7 glass-card p-8">
+          <div id="contact-success-banner" class="hidden mb-6 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
+            🎉 Thank you for reaching out! Your message has been recorded and the executive committee will respond shortly.
+          </div>
+
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Full Name *</label>
+                <input type="text" id="contact-name" required placeholder="Your Name" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#149dcc]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Email Address *</label>
+                <input type="email" id="contact-email" required placeholder="your.email@example.com" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#149dcc]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Subject</label>
+              <input type="text" id="contact-subject" placeholder="Membership / Hackathon / Collaboration" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#149dcc]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Message *</label>
+              <textarea id="contact-message" required rows="4" placeholder="How can the IEEE JISCE branch assist you?" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#149dcc]"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full justify-center !py-3">
+              <span>Send Message</span>
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Campus Details & Embedded Map -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          
+          <div class="glass-card p-6 space-y-4 text-xs text-slate-300">
+            <div class="flex items-start gap-3">
+              <span class="text-[#149dcc] text-lg">📍</span>
+              <div>
+                <strong class="text-white block text-sm mb-1 font-heading">Campus Address:</strong>
+                <span class="js-contact-address">Block A, Room 302, JIS College of Engineering, Kalyani, Nadia, West Bengal - 741235</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="text-[#149dcc] text-lg">✉️</span>
+              <div>
+                <strong class="text-white block text-sm mb-1 font-heading">Official Email:</strong>
+                <a href="mailto:ieee.sb@jisce.ac.in" class="js-contact-email text-[#149dcc] hover:underline font-bold">ieee.sb@jisce.ac.in</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="text-[#149dcc] text-lg">📞</span>
+              <div>
+                <strong class="text-white block text-sm mb-1 font-heading">Phone:</strong>
+                <a href="tel:+913325822865" class="js-contact-phone text-[#149dcc] hover:underline font-bold">+91 33 2582 2865</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Google Map Embed -->
+          <div class="glass-card overflow-hidden h-64 border-slate-800">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.2917631985797!2d88.4357497761066!3d22.97628861868516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f8952b662e0329%3A0x884bf05b6fa72e5!2sJIS%20College%20of%20Engineering!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+              class="w-full h-full border-0" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#000000] border-t border-neutral-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="./images/ieee-jisce-logo.png" alt="IEEE Student Branch JISCE" class="h-12 w-auto object-contain drop-shadow" />
+            <div>
+              <div class="font-heading font-extrabold text-sm text-white">IEEE STUDENT BRANCH</div>
+              <div class="text-[10px] text-[#149dcc] font-bold">JIS COLLEGE OF ENGINEERING</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Advancing Technology for Humanity at JISCE under IEEE Region 10 Kolkata Section.
+          </p>
+          <div class="text-[10px] text-slate-400">Branch Code: <span class="text-white font-mono font-bold">STB 98451</span></div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold font-heading text-white mb-4">Quick Navigation</h4>
+          <ul class="text-xs text-slate-400 space-y-2 font-medium">
+            <li><a href="#about" class="hover:text-[#149dcc]">About the Branch</a></li>
+            <li><a href="#chapters" class="hover:text-[#149dcc]">Society Chapters</a></li>
+            <li><a href="#events" class="hover:text-[#149dcc]">Upcoming Seminars</a></li>
+            <li><a href="#announcements" class="hover:text-[#149dcc]">Notice Board</a></li>
+            <li><a href="#team" class="hover:text-[#149dcc]">Executive Committee</a></li>
+            <li><a href="#gallery" class="hover:text-[#149dcc]">Photo Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold font-heading text-white mb-4">Official Portals</h4>
+          <ul class="text-xs text-slate-400 space-y-2 font-medium">
+            <li><a href="https://www.ieee.org" target="_blank" class="hover:text-[#149dcc]">IEEE.org Main Portal</a></li>
+            <li><a href="https://ieeexplore.ieee.org" target="_blank" class="hover:text-[#149dcc]">IEEE Xplore Digital Library</a></li>
+            <li><a href="https://ewh.ieee.org/r10/kolkata/" target="_blank" class="hover:text-[#149dcc]">IEEE Kolkata Section</a></li>
+            <li><a href="https://www.jiscollege.ac.in" target="_blank" class="hover:text-[#149dcc]">JIS College of Engineering</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold font-heading text-white mb-4">Administration</h4>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Authorized committee members can update events, notices, gallery photos, and roster records.
+          </p>
+          <a href="./admin.html" class="nav-pill-btn btn-admin text-xs !py-2.5 w-full justify-center">
+            <span>Access Admin Portal</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div>
+          © 2026 IEEE Student Branch, JIS College of Engineering. All rights reserved.
+        </div>
+        <div>
+          Affiliated with IEEE Region 10 (Asia-Pacific) & IEEE Kolkata Section.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Event Detail Modal -->
+  <div id="event-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('event-modal')">
+    <div id="event-modal-body" class="modal-content">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+
+  <!-- Notice Reader Modal -->
+  <div id="notice-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('notice-modal')">
+    <div id="notice-modal-body" class="modal-content">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('lightbox-modal')">
+    <div class="max-w-4xl w-full p-4 flex flex-col items-center">
+      <div class="relative w-full max-h-[80vh] flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Enlarged Photo" class="max-w-full max-h-[75vh] object-contain rounded-lg border border-slate-700 shadow-2xl" />
+        <button onclick="closeModal('lightbox-modal')" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-900 border border-slate-700 text-white flex items-center justify-center hover:bg-rose-500 transition">✕</button>
+      </div>
+      <p id="lightbox-caption" class="text-sm text-slate-300 text-center mt-3 font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Data Scripts (Pure HTML/JS - Zero PHP / XAMPP Compatible) -->
+  <script src="./js/data.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

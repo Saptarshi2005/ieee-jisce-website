@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.DS_Store
+_backup_original
+IEEE_JISCE_Deploy.zip
+*.md

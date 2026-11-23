@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | IEEE Student Branch JISCE</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ieee: {
+              DEFAULT: '#00629B',
+              dark: '#002855',
+              cyan: '#149dcc',
+              cyanHover: '#0d6786',
+              yellow: '#FFF59D'
+            },
+            navy: {
+              dark: '#0a0e17',
+              card: '#0d1b2e',
+              border: '#1e293b'
+            }
+          },
+          fontFamily: {
+            sans: ['Rubik', 'Inter', 'sans-serif'],
+            heading: ['Rubik', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Rubik + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-[#0a0e17] text-slate-100 font-sans antialiased min-h-screen">
+
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="glass-card max-w-md w-full p-8 border-[#149dcc]/40 shadow-2xl">
+      <div class="text-center mb-6">
+        <img src="./images/ieee-jisce-logo.png" alt="IEEE JISCE Logo" class="h-16 mx-auto mb-3 object-contain drop-shadow" />
+        <h2 class="text-2xl font-bold font-heading text-white">IEEE JISCE Admin Portal</h2>
+        <p class="text-xs text-[#149dcc] font-bold mt-1 tracking-wider">Branch Code: STB 98451 • Administration Gateway</p>
+      </div>
+
+      <div id="login-error" class="hidden mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Username</label>
+          <input type="text" id="login-username" value="ieee_admin" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#149dcc]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Password</label>
+          <input type="password" id="login-password" value="IEEE@Jisce2026" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#149dcc]" />
+        </div>
+
+        <button type="submit" class="btn-primary w-full justify-center text-xs !py-3 mt-2">
+          <span>Authenticate & Access Dashboard</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400 text-center">
+        <span>Default Credentials: </span>
+        <span class="text-[#149dcc] font-mono font-bold">ieee_admin</span> / <span class="text-[#149dcc] font-mono font-bold">IEEE@Jisce2026</span>
+        <div class="mt-2">
+          <a href="./index.html" class="text-slate-400 hover:text-white underline">← Return to Public Website</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD APPLICATION ==================== -->
+  <div id="admin-app" class="hidden min-h-screen flex flex-col">
+    
+    <!-- Top Bar -->
+    <header class="bg-[#000000] border-b border-neutral-800 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        <div class="flex items-center gap-3">
+          <img src="./images/ieee-jisce-logo.png" alt="IEEE JISCE Logo" class="h-9 object-contain drop-shadow" />
+          <div>
+            <h1 class="text-sm font-bold font-heading text-white leading-tight">IEEE JISCE CMS</h1>
+            <div class="text-[10px] text-[#149dcc] font-mono font-bold">STB 98451 • Pure HTML / XAMPP Edition</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs">
+          <div class="hidden sm:flex items-center gap-2 bg-slate-900/80 px-3 py-1 rounded-full border border-slate-800">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-slate-300">Logged in: <strong id="logged-in-user-name" class="text-[#149dcc] font-mono font-bold">ieee_admin</strong></span>
+          </div>
+
+          <a href="./index.html" target="_blank" class="nav-pill-btn text-xs !py-1.5 !px-3.5">
+            <span>View Live Site</span>
+            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <button onclick="handleLogout()" class="text-xs text-rose-400 hover:text-rose-300 font-bold px-2 py-1">
+            Log Out
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="w-full md:w-64 shrink-0 space-y-1">
+        <button onclick="switchTab('overview')" data-tab="overview" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition bg-[#149dcc]/15 text-[#149dcc] border-[#149dcc] flex items-center justify-between">
+          <span>📊 Overview & Status</span>
+        </button>
+        <button onclick="switchTab('events')" data-tab="events" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>📅 Events & Seminars</span>
+        </button>
+        <button onclick="switchTab('notices')" data-tab="notices" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>📌 Announcements / Notices</span>
+        </button>
+        <button onclick="switchTab('team')" data-tab="team" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>👥 Committee Roster</span>
+        </button>
+        <button onclick="switchTab('gallery')" data-tab="gallery" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>🖼️ Photo Gallery</span>
+        </button>
+        <button onclick="switchTab('inquiries')" data-tab="inquiries" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>✉️ Contact Inquiries</span>
+        </button>
+        <button onclick="switchTab('backup')" data-tab="backup" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>💾 Backup & Reset</span>
+        </button>
+        <button onclick="switchTab('handover')" data-tab="handover" class="admin-nav-item w-full text-left px-4 py-2.5 rounded-lg text-xs font-bold border-l-2 transition text-slate-400 border-transparent hover:bg-slate-900 hover:text-white flex items-center justify-between">
+          <span>🤝 Handover Protocol</span>
+        </button>
+      </aside>
+
+      <!-- Main Panels -->
+      <main class="flex-1 min-w-0">
+        
+        <!-- PANE 1: OVERVIEW -->
+        <div id="tab-overview" class="admin-tab-pane space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold font-heading text-white">Branch Overview & Status</h2>
+            <button onclick="openAddEventModal()" class="btn-primary text-xs !py-2">
+              <span>+ Add Event</span>
+            </button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="glass-card p-4 text-center">
+              <div id="kpi-events" class="text-2xl font-bold text-[#149dcc] mb-1">0</div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">Total Events</div>
+            </div>
+            <div class="glass-card p-4 text-center">
+              <div id="kpi-notices" class="text-2xl font-bold text-[#149dcc] mb-1">0</div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">Notices</div>
+            </div>
+            <div class="glass-card p-4 text-center">
+              <div id="kpi-team" class="text-2xl font-bold text-[#149dcc] mb-1">0</div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">Team Members</div>
+            </div>
+            <div class="glass-card p-4 text-center">
+              <div id="kpi-gallery" class="text-2xl font-bold text-[#149dcc] mb-1">0</div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">Photos</div>
+            </div>
+            <div class="glass-card p-4 text-center">
+              <div id="kpi-inquiries" class="text-2xl font-bold text-amber-400 mb-1">0</div>
+              <div class="text-[10px] uppercase font-bold text-slate-400">New Inquiries</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="glass-card p-6">
+            <h3 class="text-sm font-bold font-heading text-white mb-3">Quick Actions</h3>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openAddEventModal()" class="btn-secondary text-xs">+ Post New Event</button>
+              <button onclick="openAddNoticeModal()" class="btn-secondary text-xs">+ Post Notice</button>
+              <button onclick="openAddMemberModal()" class="btn-secondary text-xs">+ Add Committee Member</button>
+              <button onclick="openAddPhotoModal()" class="btn-secondary text-xs">+ Upload Photo</button>
+              <button onclick="exportBackupJSON()" class="btn-primary text-xs">💾 Download Backup</button>
+            </div>
+          </div>
+
+          <!-- Activity Logs -->
+          <div class="glass-card p-6">
+            <h3 class="text-sm font-bold font-heading text-white mb-4">Recent Administrative Activity</h3>
+            <div id="recent-logs" class="divide-y divide-slate-800">
+              <!-- Logs loaded dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2: EVENTS -->
+        <div id="tab-events" class="admin-tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold font-heading text-white">Event Directory Manager</h2>
+            <button onclick="openAddEventModal()" class="btn-primary text-xs !py-2">+ New Event</button>
+          </div>
+
+          <div class="glass-card overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 text-[10px] uppercase tracking-wider font-bold">
+                  <th class="py-3 px-4">Title</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="events-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANE 3: NOTICES -->
+        <div id="tab-notices" class="admin-tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold font-heading text-white">Announcements & Notices</h2>
+            <button onclick="openAddNoticeModal()" class="btn-primary text-xs !py-2">+ Post Notice</button>
+          </div>
+
+          <div class="glass-card overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 text-[10px] uppercase tracking-wider font-bold">
+                  <th class="py-3 px-4">Title</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="notices-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANE 4: TEAM -->
+        <div id="tab-team" class="admin-tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold font-heading text-white">Committee Roster Manager</h2>
+            <button onclick="openAddMemberModal()" class="btn-primary text-xs !py-2">+ Add Member</button>
+          </div>
+
+          <div class="glass-card overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 text-[10px] uppercase tracking-wider font-bold">
+                  <th class="py-3 px-4">Name</th>
+                  <th class="py-3 px-4">Designation</th>
+                  <th class="py-3 px-4">Tenure</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="team-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANE 5: GALLERY -->
+        <div id="tab-gallery" class="admin-tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold font-heading text-white">Photo Gallery Manager</h2>
+            <button onclick="openAddPhotoModal()" class="btn-primary text-xs !py-2">+ Upload Photo</button>
+          </div>
+
+          <div id="gallery-manager-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- PANE 6: INQUIRIES -->
+        <div id="tab-inquiries" class="admin-tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold font-heading text-white">Public Contact Inquiries</h2>
+          </div>
+
+          <div class="glass-card overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 text-[10px] uppercase tracking-wider font-bold">
+                  <th class="py-3 px-4">Sender</th>
+                  <th class="py-3 px-4">Email</th>
+                  <th class="py-3 px-4">Subject</th>
+                  <th class="py-3 px-4">Message</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="inquiries-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANE 7: BACKUP & RESET -->
+        <div id="tab-backup" class="admin-tab-pane hidden space-y-6">
+          <h2 class="text-2xl font-bold font-heading text-white">Data Backup & Recovery</h2>
+          <p class="text-xs text-slate-400">Export or restore the entire database (events, notices, roster, gallery) as a JSON file without any server dependencies.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">1. Export Backup</h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Download a full JSON snapshot of all current website data to your local machine.</p>
+              </div>
+              <button onclick="exportBackupJSON()" class="btn-primary text-xs w-full justify-center">Download JSON Backup</button>
+            </div>
+
+            <div class="glass-card p-6 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">2. Restore from File</h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Upload a previously exported JSON backup to overwrite current website data.</p>
+              </div>
+              <label class="btn-secondary text-xs w-full justify-center cursor-pointer text-center">
+                <span>Select JSON Backup File</span>
+                <input type="file" accept=".json" onchange="handleRestoreUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="glass-card p-6 border-rose-500/30 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-rose-400 mb-2">3. Factory Reset</h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">Reset all data back to the original verified IEEE JISCE default seed data.</p>
+              </div>
+              <button onclick="handleFactoryReset()" class="bg-rose-500/20 text-rose-400 border border-rose-500/40 hover:bg-rose-500/30 text-xs font-bold py-2 px-4 rounded-full w-full">Reset to Seed Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 8: HANDOVER -->
+        <div id="tab-handover" class="admin-tab-pane hidden space-y-6">
+          <h2 class="text-2xl font-bold font-heading text-white">Annual Committee Handover Protocol</h2>
+          
+          <div class="glass-card p-6 space-y-4 text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-bold text-[#149dcc] font-heading">Protocol for Outgoing Committee:</h3>
+            <ol class="list-decimal pl-5 space-y-2">
+              <li><strong>Export Full Backup:</strong> Navigate to the <em>Backup & Reset</em> tab and download the latest JSON backup.</li>
+              <li><strong>Archive Committee:</strong> In the <em>Committee Roster</em> tab, edit current members and set their Academic Year tenure to <span class="text-[#149dcc] font-mono">2024-2025</span> (or relevant past year).</li>
+              <li><strong>Add Incoming Members:</strong> Create new member records with the active year tenure (e.g., <span class="text-[#149dcc] font-mono">2025-2026</span>).</li>
+              <li><strong>Hand Over Digital Keys:</strong> Share the backup file and admin login credentials with the incoming Branch Counselor and Webmaster.</li>
+            </ol>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ==================== ADMIN EDIT MODALS ==================== -->
+
+  <!-- Add/Edit Event Modal -->
+  <div id="admin-event-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 id="event-modal-title" class="text-lg font-bold font-heading text-white">Add New Event</h3>
+        <button onclick="closeAdminModal('admin-event-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <form id="event-form" class="space-y-4 text-xs">
+        <input type="hidden" id="event-form-id" />
+        
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Event Title *</label>
+          <input type="text" id="event-form-title" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Category *</label>
+            <select id="event-form-category" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white">
+              <option value="HACKATHONS">HACKATHONS</option>
+              <option value="WORKSHOPS">WORKSHOPS</option>
+              <option value="SEMINARS">SEMINARS</option>
+              <option value="COMPETITIONS">COMPETITIONS</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Date *</label>
+            <input type="text" id="event-form-date" placeholder="e.g. November 15, 2026" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Venue *</label>
+          <input type="text" id="event-form-venue" placeholder="e.g. JISCE Main Auditorium" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Short Description</label>
+          <textarea id="event-form-short" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Full Description</label>
+          <textarea id="event-form-full" rows="3" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Poster Image URL</label>
+            <input type="text" id="event-form-poster" placeholder="https://..." class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Registration Link</label>
+            <input type="text" id="event-form-reg" placeholder="https://forms.gle/..." class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6 pt-2">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="event-form-upcoming" checked class="rounded bg-slate-900 border-slate-800 text-[#149dcc]" />
+            <span class="text-slate-300">Mark as Upcoming</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="event-form-featured" class="rounded bg-slate-900 border-slate-800 text-[#149dcc]" />
+            <span class="text-slate-300">Feature on Homepage Spotlight</span>
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <button type="button" onclick="closeAdminModal('admin-event-modal')" class="btn-secondary text-xs">Cancel</button>
+          <button type="submit" class="btn-primary text-xs">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Notice Modal -->
+  <div id="admin-notice-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 id="notice-modal-title" class="text-lg font-bold font-heading text-white">Post Notice</h3>
+        <button onclick="closeAdminModal('admin-notice-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <form id="notice-form" class="space-y-4 text-xs">
+        <input type="hidden" id="notice-form-id" />
+        
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Notice Title *</label>
+          <input type="text" id="notice-form-title" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Category *</label>
+            <select id="notice-form-category" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white">
+              <option value="MEMBERSHIP">MEMBERSHIP</option>
+              <option value="COMPETITION">COMPETITION</option>
+              <option value="WORKSHOP">WORKSHOP</option>
+              <option value="ACADEMICS">ACADEMICS</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Date *</label>
+            <input type="text" id="notice-form-date" placeholder="e.g. October 20, 2026" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Full Content *</label>
+          <textarea id="notice-form-content" rows="4" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Issued By</label>
+          <input type="text" id="notice-form-issued" placeholder="IEEE Student Branch Executive Committee" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div class="pt-2">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="notice-form-pinned" class="rounded bg-slate-900 border-slate-800 text-amber-500" />
+            <span class="text-slate-300">Pin to top of Notice Board</span>
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <button type="button" onclick="closeAdminModal('admin-notice-modal')" class="btn-secondary text-xs">Cancel</button>
+          <button type="submit" class="btn-primary text-xs">Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Member Modal -->
+  <div id="admin-member-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 id="member-modal-title" class="text-lg font-bold font-heading text-white">Add Member</h3>
+        <button onclick="closeAdminModal('admin-member-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <form id="member-form" class="space-y-4 text-xs">
+        <input type="hidden" id="member-form-id" />
+        
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Full Name *</label>
+          <input type="text" id="member-form-name" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Designation *</label>
+            <input type="text" id="member-form-designation" placeholder="e.g. Chairperson, Secretary" required class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Academic Year Tenure *</label>
+            <select id="member-form-tenure" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white">
+              <option value="2025-2026">2025-2026 (Active)</option>
+              <option value="2024-2025">2024-2025 (Alumni)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Department</label>
+            <input type="text" id="member-form-department" placeholder="EE, CSE, ECE" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Year of Study</label>
+            <input type="text" id="member-form-year" placeholder="3rd Year, B.Tech" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Photo Image URL</label>
+          <input type="text" id="member-form-image" placeholder="https://..." class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">LinkedIn Profile Link</label>
+          <input type="text" id="member-form-linkedin" placeholder="https://linkedin.com/in/..." class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <button type="button" onclick="closeAdminModal('admin-member-modal')" class="btn-secondary text-xs">Cancel</button>
+          <button type="submit" class="btn-primary text-xs">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Photo Modal -->
+  <div id="admin-photo-modal" class="modal-overlay">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 class="text-lg font-bold font-heading text-white">Upload Photo to Gallery</h3>
+        <button onclick="closeAdminModal('admin-photo-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <form id="photo-form" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Image URL *</label>
+          <input type="text" id="photo-form-url" required placeholder="https://..." class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Category *</label>
+          <select id="photo-form-category" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white">
+            <option value="HACKATHONS">HACKATHONS</option>
+            <option value="WORKSHOPS">WORKSHOPS</option>
+            <option value="SEMINARS">SEMINARS</option>
+            <option value="CELEBRATIONS">CELEBRATIONS</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Caption</label>
+          <input type="text" id="photo-form-caption" placeholder="Short description of event moment" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-white" />
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <button type="button" onclick="closeAdminModal('admin-photo-modal')" class="btn-secondary text-xs">Cancel</button>
+          <button type="submit" class="btn-primary text-xs">Add to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

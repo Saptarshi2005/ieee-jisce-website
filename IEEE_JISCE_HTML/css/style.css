@@ -1,0 +1,206 @@
+/* IEEE Student Branch JISCE - Official Stylesheet (Pure HTML/CSS) */
+
+:root {
+  --ieee-blue: #00629B;
+  --ieee-dark: #002855;
+  --ieee-cyan: #149dcc;
+  --ieee-cyan-hover: #0d6786;
+  --ieee-yellow: #FFF59D;
+  --navy-dark: #070d18;
+  --navy-card: #0d1b2e;
+  --navy-border: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+body {
+  font-family: 'Rubik', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0a0e17;
+  color: var(--text-main);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Rubik', sans-serif;
+}
+
+/* Nav Pill Buttons - Matching User's Beloved Interface */
+.nav-pill-btn {
+  background-color: #149dcc;
+  color: #ffffff !important;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 1.3rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(20, 157, 204, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-pill-btn:hover {
+  background-color: #0d6786;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(20, 157, 204, 0.5);
+}
+
+.nav-pill-btn.btn-admin {
+  background-color: #00629B;
+}
+
+.nav-pill-btn.btn-admin:hover {
+  background-color: #004b75;
+}
+
+/* Hero Section Yellow Text */
+.hero-title-yellow {
+  color: #FFF59D;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 900;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(13, 27, 46, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(20, 157, 204, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -10px rgba(0, 98, 155, 0.3);
+}
+
+/* Standard Buttons */
+.btn-primary {
+  background-color: #149dcc;
+  color: #ffffff;
+  padding: 0.55rem 1.4rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-family: 'Rubik', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(20, 157, 204, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: #0d6786;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(20, 157, 204, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  padding: 0.55rem 1.4rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-family: 'Rubik', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #149dcc;
+  color: #149dcc;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(3, 7, 18, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  padding: 1rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #0d1b2e;
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  max-width: 650px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070d18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #149dcc;
+}
+
+/* Badge styling */
+.badge-blue {
+  background: rgba(20, 157, 204, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(20, 157, 204, 0.35);
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: 'Rubik', sans-serif;
+}

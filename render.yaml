@@ -1,0 +1,21 @@
+# Render.com Blueprint Specification for IEEE SB JISCE
+# 1-Click Zero-Configuration Production Web Service
+services:
+  - type: web
+    name: ieee-jisce-student-branch
+    runtime: node
+    plan: free
+    region: singapore # Closest region to West Bengal / India
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"

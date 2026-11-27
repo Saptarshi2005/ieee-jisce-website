@@ -2,6 +2,18 @@ import { AnnouncementItem } from '../types';
 
 export const initialAnnouncements: AnnouncementItem[] = [
   {
+    id: 'ann-acmesga-2027-cfp',
+    title: 'CALL FOR PAPERS: ACMESGA 2027 — 3rd International Conference (Springer Nature / Atlantis Press)',
+    content: 'Official Call for Papers for the 3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation (ACMESGA 2027), organized by the Departments of ECE, EE, and BME at JIS College of Engineering, Kalyani.\n\n• Conference Dates: 23–24 April 2027 (Hybrid Mode)\n• Publication: Atlantis Press, part of Springer Nature\n• Submission Deadline: 31 January 2027\n• Notification of Acceptance: 15 February 2027\n• Camera-Ready & Registration: 15 March 2027\n\nSubmit your original research papers and review author guidelines via the official conference portal.',
+    category: 'CALL FOR PAPERS',
+    date: 'November 27, 2026',
+    isPinned: true,
+    isPublished: true,
+    author: 'Conference Organizing Committee',
+    externalLink: 'https://www.jiscollege.ac.in/ACMESGA-2027/',
+    attachmentName: 'ACMESGA-2027-Call-For-Papers.pdf'
+  },
+  {
     id: 'ann-hack-2026',
     title: 'HACK-Innovate 2026: Team Registrations Officially Open',
     content: 'Registrations are now open for HACK-Innovate 2026, the premier 36-hour national hackathon hosted by IEEE Student Branch JISCE. Total prize pool of ₹1,50,000+ with tracks in AI, CleanTech, and Smart Automation. Teams can register via the official registration portal before October 10, 2026.',

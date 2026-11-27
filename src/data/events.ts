@@ -1,41 +1,74 @@
 import { EventItem } from '../types';
 
 export const featuredEvent: EventItem = {
-  id: 'featured-hack-2026',
-  title: 'HACK-Innovate 2026: National Flagship Hackathon',
-  category: 'HACKATHONS',
-  date: 'October 18 - 19, 2026',
-  time: '09:00 AM IST (36 Hours Non-Stop)',
-  venue: 'JISCE Main Auditorium & Tech Hub, Kalyani',
+  id: 'evt-acmesga-2027',
+  title: 'ACMESGA 2027: 3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation',
+  category: 'CONFERENCES',
+  date: 'April 23 - 24, 2027',
+  time: '09:30 AM - 05:30 PM IST (Hybrid Mode)',
+  venue: 'JIS College of Engineering, Kalyani, West Bengal (In-Person & Online Hybrid)',
   isUpcoming: true,
   isFeatured: true,
-  shortDescription: 'A premier 36-hour national inter-college hackathon hosted by IEEE Student Branch JISCE focusing on AI for Social Good, IoT & Smart Cities, and Clean Tech solutions.',
-  fullDescription: 'HACK-Innovate 2026 is the flagship annual hackathon of the IEEE Student Branch JIS College of Engineering. Bringing together over 300+ developers, innovators, and thinkers from across India, teams will build real-world working prototypes to solve industry challenges. Includes 1-on-1 mentorship from industry veterans, free food & swag, and prize pool worth ₹1,50,000+.',
-  posterUrl: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
-  organizedBy: 'IEEE Student Branch JISCE & IEEE Computer Society Chapter',
+  shortDescription: '3rd International Conference organized by Depts. of ECE, EE & BME at JIS College of Engineering. Accepted papers submitted to Atlantis Press (part of Springer Nature).',
+  fullDescription: 'The Third International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation (ACMESGA 2027) will be held in hybrid mode at JIS College of Engineering, Kalyani, West Bengal on 23-24 April 2027. Organized jointly by the Departments of Electronics & Communication Engineering (ECE), Electrical Engineering (EE), and Biomedical Engineering (BME).\n\nAccepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, subject to publisher\'s scope and quality requirements.\n\nCONFERENCE TRACKS:\n1. AI & ML & Mathematical Models\n2. Device, Communication & Sensor Networks\n3. Energy Engineering & Autonomous System\n4. Signal Processing & Medical Electronics\n5. Recent Trends in Science and Technology\n\nIMPORTANT DATES:\n• Full Paper Submission: 31 Jan 2027\n• Acceptance Notification: 15 Feb 2027\n• Camera-Ready & Registration: 15 Mar 2027\n• Conference Dates: 23-24 Apr 2027\n\nSUBMISSION & ENQUIRIES:\n• Conference Website: www.jiscollege.ac.in/ACMESGA-2027/\n• Official Email / Reviewer Inquiries: acmesga@jiscollege.ac.in',
+  posterUrl: './images/acmesga-2027.png',
+  organizedBy: 'Departments of ECE, EE and BME, JIS College of Engineering',
   speaker: {
-    name: 'Dr. Ananya Ray',
-    title: 'Principal AI Researcher & IEEE Senior Member',
-    organization: 'Global Tech Innovations'
+    name: 'Atlantis Press (Springer Nature) & Keynote Speakers',
+    title: 'International Peer-Reviewed Conference',
+    organization: 'JIS College of Engineering & Springer Nature'
   },
-  registrationUrl: 'https://forms.gle/ieeeJisceHack2026',
+  registrationUrl: 'https://www.jiscollege.ac.in/ACMESGA-2027/',
   registrationOpen: true,
-  capacity: '50 Teams (Max 4 Members/Team)',
+  capacity: 'Hybrid (In-person & Virtual Delegates)',
   prerequisites: [
-    'Open to all undergraduate & postgraduate engineering students',
-    'Laptops with required SDKs pre-installed',
-    'Valid student ID card required'
+    'Original, unpublished research work',
+    'Strict adherence to Atlantis Press / Springer Nature formatting guidelines',
+    'Peer review by international technical program committee'
   ],
   highlights: [
-    '₹1.5 Lakh Total Cash Prize & Certificates',
-    'Direct Incubation Support for top 3 teams',
-    'IEEE Region 10 Mentorship Session',
-    'Free Food, Swag Bags & Networking Dinner'
+    'Hybrid Presentation Mode (Physical & Virtual)',
+    'Publication consideration with Atlantis Press (Springer Nature)',
+    '5 Multidisciplinary Engineering & Technology Tracks',
+    'Call for Reviewers open for global academia and industry'
   ]
 };
 
 export const eventsData: EventItem[] = [
   featuredEvent,
+  {
+    id: 'featured-hack-2026',
+    title: 'HACK-Innovate 2026: National Flagship Hackathon',
+    category: 'HACKATHONS',
+    date: 'October 18 - 19, 2026',
+    time: '09:00 AM IST (36 Hours Non-Stop)',
+    venue: 'JISCE Main Auditorium & Tech Hub, Kalyani',
+    isUpcoming: true,
+    isFeatured: false,
+    shortDescription: 'A premier 36-hour national inter-college hackathon hosted by IEEE Student Branch JISCE focusing on AI for Social Good, IoT & Smart Cities, and Clean Tech solutions.',
+    fullDescription: 'HACK-Innovate 2026 is the flagship annual hackathon of the IEEE Student Branch JIS College of Engineering. Bringing together over 300+ developers, innovators, and thinkers from across India, teams will build real-world working prototypes to solve industry challenges. Includes 1-on-1 mentorship from industry veterans, free food & swag, and prize pool worth ₹1,50,000+.',
+    posterUrl: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
+    organizedBy: 'IEEE Student Branch JISCE & IEEE Computer Society Chapter',
+    speaker: {
+      name: 'Dr. Ananya Ray',
+      title: 'Principal AI Researcher & IEEE Senior Member',
+      organization: 'Global Tech Innovations'
+    },
+    registrationUrl: 'https://forms.gle/ieeeJisceHack2026',
+    registrationOpen: true,
+    capacity: '50 Teams (Max 4 Members/Team)',
+    prerequisites: [
+      'Open to all undergraduate & postgraduate engineering students',
+      'Laptops with required SDKs pre-installed',
+      'Valid student ID card required'
+    ],
+    highlights: [
+      '₹1.5 Lakh Total Cash Prize & Certificates',
+      'Direct Incubation Support for top 3 teams',
+      'IEEE Region 10 Mentorship Session',
+      'Free Food, Swag Bags & Networking Dinner'
+    ]
+  },
   {
     id: 'evt-ai-workshop',
     title: 'Generative AI & LLM Fine-Tuning Hands-On Workshop',

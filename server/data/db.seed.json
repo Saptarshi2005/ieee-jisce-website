@@ -82,6 +82,41 @@
   },
   "events": [
     {
+      "id": "evt-acmesga-2027",
+      "title": "ACMESGA 2027: 3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation",
+      "category": "CONFERENCES",
+      "date": "April 23 - 24, 2027",
+      "time": "09:30 AM - 05:30 PM IST (Hybrid Mode)",
+      "venue": "JIS College of Engineering, Kalyani, West Bengal (In-Person & Online Hybrid)",
+      "isUpcoming": true,
+      "isFeatured": true,
+      "shortDescription": "3rd International Conference organized by Depts. of ECE, EE & BME at JIS College of Engineering. Accepted papers submitted to Atlantis Press (part of Springer Nature).",
+      "fullDescription": "The Third International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation (ACMESGA 2027) will be held in hybrid mode at JIS College of Engineering, Kalyani, West Bengal on 23-24 April 2027. Organized jointly by the Departments of Electronics & Communication Engineering (ECE), Electrical Engineering (EE), and Biomedical Engineering (BME).\n\nAccepted and presented papers will be submitted for consideration by Atlantis Press, part of Springer Nature, subject to publisher's scope and quality requirements.\n\nCONFERENCE TRACKS:\n1. AI & ML & Mathematical Models\n2. Device, Communication & Sensor Networks\n3. Energy Engineering & Autonomous System\n4. Signal Processing & Medical Electronics\n5. Recent Trends in Science and Technology\n\nIMPORTANT DATES:\n\u2022 Full Paper Submission: 31 Jan 2027\n\u2022 Acceptance Notification: 15 Feb 2027\n\u2022 Camera-Ready & Registration: 15 Mar 2027\n\u2022 Conference Dates: 23-24 Apr 2027\n\nSUBMISSION & ENQUIRIES:\n\u2022 Conference Website: www.jiscollege.ac.in/ACMESGA-2027/\n\u2022 Official Email / Reviewer Inquiries: acmesga@jiscollege.ac.in",
+      "posterUrl": "./images/acmesga-2027.png",
+      "organizedBy": "Departments of ECE, EE and BME, JIS College of Engineering",
+      "speaker": {
+        "name": "Atlantis Press (Springer Nature) & Keynote Speakers",
+        "title": "International Peer-Reviewed Conference",
+        "organization": "JIS College of Engineering & Springer Nature"
+      },
+      "registrationUrl": "https://www.jiscollege.ac.in/ACMESGA-2027/",
+      "websiteUrl": "https://www.jiscollege.ac.in/ACMESGA-2027/",
+      "brochureUrl": "./docs/ACMESGA-2027-Call-For-Papers.pdf",
+      "registrationOpen": true,
+      "capacity": "Hybrid (In-person & Virtual Delegates)",
+      "prerequisites": [
+        "Original, unpublished research work",
+        "Strict adherence to Atlantis Press / Springer Nature formatting guidelines",
+        "Peer review by international technical program committee"
+      ],
+      "highlights": [
+        "Hybrid Presentation Mode (Physical & Virtual)",
+        "Publication consideration with Atlantis Press (Springer Nature)",
+        "5 Multidisciplinary Engineering & Technology Tracks",
+        "Call for Reviewers open for global academia and industry"
+      ]
+    },
+    {
       "id": "featured-hack-2026",
       "title": "HACK-Innovate 2026: National Flagship Hackathon",
       "category": "HACKATHONS",
@@ -89,9 +124,9 @@
       "time": "09:00 AM IST (36 Hours Non-Stop)",
       "venue": "JISCE Main Auditorium & Tech Hub, Kalyani",
       "isUpcoming": true,
-      "isFeatured": true,
+      "isFeatured": false,
       "shortDescription": "A premier 36-hour national inter-college hackathon hosted by IEEE Student Branch JISCE focusing on AI for Social Good, IoT & Smart Cities, and Clean Tech solutions.",
-      "fullDescription": "HACK-Innovate 2026 is the flagship annual hackathon of the IEEE Student Branch JIS College of Engineering. Bringing together over 300+ developers, innovators, and thinkers from across India, teams will build real-world working prototypes to solve industry challenges. Includes 1-on-1 mentorship from industry veterans, free food & swag, and prize pool worth ₹1,50,000+.",
+      "fullDescription": "HACK-Innovate 2026 is the flagship annual hackathon of the IEEE Student Branch JIS College of Engineering. Bringing together over 300+ developers, innovators, and thinkers from across India, teams will build real-world working prototypes to solve industry challenges. Includes 1-on-1 mentorship from industry veterans, free food & swag, and prize pool worth \u20b91,50,000+.",
       "posterUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
       "organizedBy": "IEEE Student Branch JISCE & IEEE Computer Society Chapter",
       "speaker": {
@@ -108,7 +143,7 @@
         "Valid student ID card required"
       ],
       "highlights": [
-        "₹1.5 Lakh Total Cash Prize & Certificates",
+        "\u20b91.5 Lakh Total Cash Prize & Certificates",
         "Direct Incubation Support for top 3 teams",
         "IEEE Region 10 Mentorship Session",
         "Free Food, Swag Bags & Networking Dinner"
@@ -133,7 +168,8 @@
       },
       "registrationUrl": "https://forms.gle/genAiWorkshopJisce",
       "registrationOpen": true,
-      "capacity": "60 Seats (First Come First Served)"
+      "capacity": "60 Seats (First Come First Served)",
+      "isFeatured": false
     },
     {
       "id": "evt-robotics-bot",
@@ -149,7 +185,8 @@
       "organizedBy": "IEEE Robotics & Automation Society (RAS)",
       "registrationUrl": "https://forms.gle/roboQuestJisce",
       "registrationOpen": true,
-      "capacity": "30 Teams"
+      "capacity": "30 Teams",
+      "isFeatured": false
     },
     {
       "id": "evt-wie-symposium",
@@ -165,7 +202,8 @@
       "organizedBy": "IEEE Women in Engineering (WIE) Affinity Group",
       "registrationUrl": "https://forms.gle/wieSymposium2026",
       "registrationOpen": true,
-      "capacity": "120 Participants"
+      "capacity": "120 Participants",
+      "isFeatured": false
     },
     {
       "id": "evt-past-iot",
@@ -179,7 +217,8 @@
       "fullDescription": "Over 85 participants assembled IoT hardware kits and published sensor data to Cloud MQTT brokers. Guided by faculty mentors.",
       "posterUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
       "organizedBy": "IEEE Communications Society Chapter",
-      "registrationOpen": false
+      "registrationOpen": false,
+      "isFeatured": false
     },
     {
       "id": "evt-past-webinar-5g",
@@ -193,7 +232,8 @@
       "fullDescription": "Global IEEE Distinguished Lecturer Dr. Michael Chen presented cutting-edge 6G standardization roadmaps to 180+ online attendees.",
       "posterUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
       "organizedBy": "IEEE ComSoc Chapter JISCE",
-      "registrationOpen": false
+      "registrationOpen": false,
+      "isFeatured": false
     },
     {
       "id": "evt-past-tech-paper",
@@ -207,14 +247,29 @@
       "fullDescription": "Designed for final-year thesis students and faculty research scholars aiming for IEEE Xplore indexing.",
       "posterUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
       "organizedBy": "IEEE Student Branch JISCE Core",
-      "registrationOpen": false
+      "registrationOpen": false,
+      "isFeatured": false
     }
   ],
   "announcements": [
     {
+      "id": "ann-acmesga-2027-cfp",
+      "title": "CALL FOR PAPERS: ACMESGA 2027 \u2014 3rd International Conference (Springer Nature / Atlantis Press)",
+      "content": "Official Call for Papers for the 3rd International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation (ACMESGA 2027), organized by the Departments of ECE, EE, and BME at JIS College of Engineering, Kalyani.\n\n\u2022 Conference Dates: 23\u201324 April 2027 (Hybrid Mode)\n\u2022 Publication: Atlantis Press, part of Springer Nature\n\u2022 Submission Deadline: 31 January 2027\n\u2022 Notification of Acceptance: 15 February 2027\n\u2022 Camera-Ready & Registration: 15 March 2027\n\nSubmit your original research papers and review author guidelines via the official conference portal.",
+      "category": "CALL FOR PAPERS",
+      "date": "November 27, 2026",
+      "isPinned": true,
+      "isPublished": true,
+      "issuedBy": "Departments of ECE, EE & BME / IEEE SB JISCE",
+      "author": "Organizing Committee",
+      "externalLink": "https://www.jiscollege.ac.in/ACMESGA-2027/",
+      "attachmentName": "ACMESGA-2027-Call-For-Papers.pdf",
+      "attachmentUrl": "./docs/ACMESGA-2027-Call-For-Papers.pdf"
+    },
+    {
       "id": "ann-hack-2026",
       "title": "HACK-Innovate 2026: Team Registrations Officially Open",
-      "content": "Registrations are now open for HACK-Innovate 2026, the premier 36-hour national hackathon hosted by IEEE Student Branch JISCE. Total prize pool of ₹1,50,000+ with tracks in AI, CleanTech, and Smart Automation. Teams can register via the official registration portal before October 10, 2026.",
+      "content": "Registrations are now open for HACK-Innovate 2026, the premier 36-hour national hackathon hosted by IEEE Student Branch JISCE. Total prize pool of \u20b91,50,000+ with tracks in AI, CleanTech, and Smart Automation. Teams can register via the official registration portal before October 10, 2026.",
       "category": "REGISTRATIONS",
       "date": "September 20, 2026",
       "isPinned": true,
@@ -420,6 +475,14 @@
     }
   ],
   "gallery": [
+    {
+      "id": "gal-acmesga-2027",
+      "title": "ACMESGA 2027 International Conference Poster & Call for Papers",
+      "category": "seminars",
+      "imageUrl": "./images/acmesga-2027.png",
+      "date": "April 2027",
+      "caption": "Third International Conference on Advances in Communication, Medical Electronics and Smart Grid Automation"
+    },
     {
       "id": "gal-1",
       "title": "Flagship Hackathon Opening Ceremony",

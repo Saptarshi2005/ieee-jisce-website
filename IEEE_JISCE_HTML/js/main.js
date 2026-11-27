@@ -60,12 +60,16 @@ function renderFeaturedEvent(events) {
     return;
   }
 
+  const isConference = (featured.category || '').toUpperCase().includes('CONFERENCE');
+  const actionLabel = isConference ? 'Visit Conference Portal / Submit Paper' : 'Register for Flagship Event';
+  const badgeLabel = isConference ? 'International Conference' : 'Flagship Event';
+
   container.innerHTML = `
     <div class="glass-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 border-sky-500/30">
-      <div class="lg:col-span-5 relative min-h-[280px]">
-        <img src="${featured.posterUrl}" alt="${featured.title}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80'" />
+      <div class="lg:col-span-5 relative min-h-[300px] bg-slate-900">
+        <img src="${featured.posterUrl}" alt="${featured.title}" class="w-full h-full object-contain md:object-cover" onerror="this.src='./images/acmesga-2027.png'" />
         <div class="absolute top-4 left-4">
-          <span class="bg-sky-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Flagship Event</span>
+          <span class="bg-sky-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">${badgeLabel}</span>
         </div>
       </div>
       <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between">
@@ -76,7 +80,7 @@ function renderFeaturedEvent(events) {
             <span>📍 ${featured.venue}</span>
           </div>
           <h3 class="text-2xl md:text-3xl font-bold font-heading text-white mb-3">${featured.title}</h3>
-          <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">${featured.fullDescription || featured.shortDescription}</p>
+          <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6 whitespace-pre-line">${featured.shortDescription || featured.fullDescription}</p>
           
           ${featured.highlights ? `
             <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
@@ -86,10 +90,17 @@ function renderFeaturedEvent(events) {
         </div>
 
         <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-800">
-          <a href="${featured.registrationUrl || '#'}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <span>Register for Hackathon</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
+          ${featured.registrationUrl || featured.websiteUrl ? `
+            <a href="${featured.registrationUrl || featured.websiteUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>${actionLabel}</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          ` : ''}
+          ${featured.brochureUrl ? `
+            <a href="${featured.brochureUrl}" target="_blank" download class="btn-secondary text-sm flex items-center gap-1.5" style="background-color: #00629B; color: white;">
+              <span>📄 Download CFP (PDF)</span>
+            </a>
+          ` : ''}
           <button onclick="openEventModal('${featured.id}')" class="btn-secondary text-sm">
             <span>View Full Details</span>
           </button>
@@ -286,25 +297,44 @@ function openEventModal(eventId) {
 
   const content = document.getElementById('event-modal-body');
   content.innerHTML = `
-    <div class="relative h-64 overflow-hidden rounded-t-lg">
-      <img src="${event.posterUrl}" alt="${event.title}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80'" />
+    <div class="relative h-64 md:h-72 overflow-hidden rounded-t-lg bg-slate-900">
+      <img src="${event.posterUrl}" alt="${event.title}" class="w-full h-full object-contain md:object-cover" onerror="this.src='./images/acmesga-2027.png'" />
       <span class="absolute top-4 left-4 badge-blue">${event.category}</span>
     </div>
     <div class="p-6">
       <div class="text-xs text-sky-400 font-semibold mb-2">📅 ${event.date} • ${event.time || ''}</div>
       <h3 class="text-2xl font-bold text-white mb-3 font-heading">${event.title}</h3>
-      <p class="text-slate-300 text-sm leading-relaxed mb-4">${event.fullDescription || event.shortDescription}</p>
+      <div class="text-slate-300 text-sm leading-relaxed mb-4 whitespace-pre-line">${event.fullDescription || event.shortDescription}</div>
       
-      <div class="bg-slate-900/70 p-4 rounded-lg border border-slate-800 mb-6 text-xs text-slate-300 space-y-1">
+      <div class="bg-slate-900/70 p-4 rounded-lg border border-slate-800 mb-6 text-xs text-slate-300 space-y-1.5">
         <div><strong class="text-white">Venue:</strong> ${event.venue}</div>
         <div><strong class="text-white">Organized By:</strong> ${event.organizedBy || 'IEEE SB JISCE'}</div>
-        ${event.speaker ? `<div><strong class="text-white">Speaker:</strong> ${event.speaker.name} (${event.speaker.title}, ${event.speaker.organization})</div>` : ''}
-        ${event.capacity ? `<div><strong class="text-white">Capacity:</strong> ${event.capacity}</div>` : ''}
+        ${event.speaker ? `<div><strong class="text-white">Speaker / Publisher:</strong> ${event.speaker.name} (${event.speaker.title}, ${event.speaker.organization})</div>` : ''}
+        ${event.capacity ? `<div><strong class="text-white">Participation:</strong> ${event.capacity}</div>` : ''}
       </div>
 
-      <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+      ${event.highlights ? `
+        <div class="mb-6 p-4 rounded-lg bg-sky-950/30 border border-sky-800/40">
+          <div class="text-xs font-bold text-sky-400 mb-2 uppercase tracking-wider">Key Highlights:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-300">
+            ${event.highlights.map(h => `<div class="flex items-center gap-2"><span class="text-sky-400">✔</span> ${h}</div>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800">
         <button onclick="closeModal('event-modal')" class="btn-secondary text-xs">Close</button>
-        ${event.registrationUrl ? `
+        ${event.brochureUrl ? `
+          <a href="${event.brochureUrl}" target="_blank" download class="btn-secondary text-xs" style="background-color: #00629B; color: white;">
+            📄 Download Call for Papers (PDF)
+          </a>
+        ` : ''}
+        ${event.websiteUrl ? `
+          <a href="${event.websiteUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">
+            🌐 Visit Conference Website
+          </a>
+        ` : ''}
+        ${event.registrationUrl && event.registrationUrl !== event.websiteUrl ? `
           <a href="${event.registrationUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Register Now</a>
         ` : ''}
       </div>
@@ -333,8 +363,18 @@ function openNoticeModal(noticeId) {
         <div><strong>Issued By:</strong> ${notice.issuedBy || 'IEEE Student Branch Executive Committee'}</div>
         <div><strong>Institution:</strong> JIS College of Engineering (STB 98451)</div>
       </div>
-      <div class="flex justify-end">
-        <button onclick="closeModal('notice-modal')" class="btn-primary text-xs">Done Reading</button>
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800">
+        <button onclick="closeModal('notice-modal')" class="btn-secondary text-xs">Done Reading</button>
+        ${notice.externalLink ? `
+          <a href="${notice.externalLink}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">
+            🌐 Visit Conference Website
+          </a>
+        ` : ''}
+        ${notice.attachmentUrl ? `
+          <a href="${notice.attachmentUrl}" target="_blank" download class="btn-secondary text-xs" style="background-color: #00629B; color: white;">
+            📄 Download Call for Papers (PDF)
+          </a>
+        ` : ''}
       </div>
     </div>
   `;

@@ -2,6 +2,14 @@ import { GalleryItem } from '../types';
 
 export const galleryData: GalleryItem[] = [
   {
+    id: 'gal-acmesga-2027',
+    title: 'ACMESGA 2027 International Conference Poster & Call for Papers',
+    category: 'SEMINARS',
+    date: 'April 2027',
+    imageUrl: './images/acmesga-2027.png',
+    caption: 'Official Call for Papers for 3rd International Conference ACMESGA 2027 at JIS College of Engineering.'
+  },
+  {
     id: 'gal-1',
     title: 'Flagship Hackathon Opening Ceremony',
     category: 'HACKATHONS',

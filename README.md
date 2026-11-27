@@ -1,6 +1,13 @@
 # IEEE Student Branch — JIS College of Engineering (JISCE)
 ### Official Production Web Platform & Administrative Content Management System
 
+[![Live Website](https://img.shields.io/badge/Live_Website-GitHub_Pages-brightgreen?style=for-the-badge&logo=github)](https://saptarshi2005.github.io/ieee-jisce-website/)
+[![Admin Portal](https://img.shields.io/badge/Admin_Portal-Live-00629B?style=for-the-badge)](https://saptarshi2005.github.io/ieee-jisce-website/admin.html)
+[![Branch Code](https://img.shields.io/badge/IEEE_STB-98451-149dcc?style=for-the-badge)](https://saptarshi2005.github.io/ieee-jisce-website/)
+
+> 🌐 **Live Website URL:** [https://saptarshi2005.github.io/ieee-jisce-website/](https://saptarshi2005.github.io/ieee-jisce-website/)  
+> 🔒 **Live Admin Portal:** [https://saptarshi2005.github.io/ieee-jisce-website/admin.html](https://saptarshi2005.github.io/ieee-jisce-website/admin.html)
+
 **IEEE Student Branch Code:** STB 98451  
 **IEEE Region:** Region 10 (Asia-Pacific)  
 **IEEE Section:** IEEE Kolkata Section  
